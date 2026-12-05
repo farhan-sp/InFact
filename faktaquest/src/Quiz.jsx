@@ -1,24 +1,50 @@
-import { useRef, useState } from "react";
-import { beep } from "./store";
+import { useEffect, useRef, useState } from "react";
+import { beep, FREE_CLUES, calcInvestigationBonus } from "./store";
 import { StatusIcon } from "./Illustrations";
 
 const CLUES = [
-  { key: "judul", icon: "📰", label: "Analisis Judul" },
-  { key: "domain", icon: "🔗", label: "Cek Domain URL" },
-  { key: "tanggal", icon: "📅", label: "Cek Tanggal" },
-  { key: "foto", icon: "🖼️", label: "Cek Foto/Media" },
-  { key: "sumber", icon: "🧾", label: "Cek Sumber" },
+  { key: "judul", icon: "news", label: "Analisis Judul" },
+  { key: "domain", icon: "link", label: "Cek Domain URL" },
+  { key: "tanggal", icon: "calendar", label: "Cek Tanggal" },
+  { key: "foto", icon: "image", label: "Cek Foto/Media" },
+  { key: "sumber", icon: "doc", label: "Cek Sumber" },
 ];
 
 // Komponen kuis serbaguna bergaya Duolingo.
-// props: questions, glow, onAnswer(q, benar, info), onFinish(results), onExit, title, timer
-export default function Quiz({ questions, glow = false, onAnswer, onFinish, onExit, title, timer }) {
+// props: questions, glow, showClueBudget, timeLimitSec, onAnswer(q, benar, info), onFinish(results), onExit, title, timer
+export default function Quiz({
+  questions,
+  glow = false,
+  showClueBudget = false,
+  timeLimitSec = null,
+  onAnswer,
+  onFinish,
+  onExit,
+  title,
+  timer,
+}) {
   const [i, setI] = useState(0);
   const [opened, setOpened] = useState({});
   const [answer, setAnswer] = useState(null);
   const [results, setResults] = useState([]);
+  const [timeLeft, setTimeLeft] = useState(timeLimitSec);
   const start = useRef(Date.now());
   const q = questions[i];
+
+  useEffect(() => {
+    if (timeLimitSec == null || answer) return;
+    if (timeLeft <= 0) {
+      const investigated = Object.keys(opened).length;
+      const info = { investigated, guess: false, secs: timeLimitSec, timeout: true };
+      setAnswer({ pick: null, ok: false, timeout: true });
+      setResults((r) => [...r, { id: q.id, ok: false, investigated, guess: false, timeout: true, twist: !!q.twist }]);
+      beep("bad");
+      onAnswer && onAnswer(q, false, info);
+      return;
+    }
+    const id = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
+    return () => clearTimeout(id);
+  }, [timeLimitSec, timeLeft, answer, opened, q, onAnswer]);
 
   const open = (k) => setOpened((o) => ({ ...o, [k]: true }));
 
@@ -43,10 +69,14 @@ export default function Quiz({ questions, glow = false, onAnswer, onFinish, onEx
     setI(i + 1);
     setOpened({});
     setAnswer(null);
+    if (timeLimitSec != null) setTimeLeft(timeLimitSec);
     start.current = Date.now();
   };
 
   const progressPct = ((i + (answer ? 1 : 0)) / questions.length) * 100;
+  const openedCount = Object.keys(opened).length;
+  const freeLeft = Math.max(0, FREE_CLUES - openedCount);
+  const estBonus = calcInvestigationBonus(openedCount);
 
   return (
     <div className="quiz">
@@ -66,7 +96,11 @@ export default function Quiz({ questions, glow = false, onAnswer, onFinish, onEx
 
       <div className="quiz-meta">
         <span className="quiz-title">{title}</span>
-        {timer}
+        {timer || (timeLimitSec != null && (
+          <span className={`countdown ${timeLeft <= 10 ? "urgent" : ""}`}>
+            <StatusIcon name="clock" size={13} /> {String(Math.floor(timeLeft / 60)).padStart(2, "0")}:{String(timeLeft % 60).padStart(2, "0")}
+          </span>
+        ))}
       </div>
 
       <div key={q.id} className={`news-card ${answer ? (answer.ok ? "ok" : "bad") : ""}`}>
@@ -77,11 +111,26 @@ export default function Quiz({ questions, glow = false, onAnswer, onFinish, onEx
         )}
         <div className="news-badges">
           <span className="tag-pill">{q.kategori}</span>
-          <span className="diff-pill">{"★".repeat(q.level)}</span>
+          <span className="diff-pill" aria-label={`Level ${q.level}`}>
+            {Array.from({ length: q.level }, (_, idx) => (
+              <StatusIcon key={idx} name="star" size={13} color="#F59E0B" />
+            ))}
+          </span>
           {q.twist && <span className="twist-pill">Twist AI</span>}
         </div>
         <h2>{q.judul}</h2>
-        <p className="muted small">Periksa bukti dulu sebelum menjawab:</p>
+        <div className="clue-header">
+          <p className="muted small">Periksa bukti dulu sebelum menjawab:</p>
+          {showClueBudget && (
+            <span className={`clue-budget ${freeLeft === 0 ? "spent" : ""}`}>
+              <StatusIcon name="search" size={13} color={freeLeft === 0 ? "#B45309" : "#2563EB"} />
+              <span>
+                {freeLeft > 0 ? `${freeLeft}/${FREE_CLUES} bukti gratis` : "Kuota efisien habis"} •{" "}
+                {openedCount === 0 ? "Bonus s/d +5 koin" : `Bonus +${estBonus} koin`}
+              </span>
+            </span>
+          )}
+        </div>
         <div className="clues">
           {CLUES.map((c) => {
             const isGlow = glow && q.glowing === c.key && !opened[c.key];
@@ -92,7 +141,7 @@ export default function Quiz({ questions, glow = false, onAnswer, onFinish, onEx
                 className={`clue-btn ${opened[c.key] ? "open" : ""} ${isGlow ? "glow" : ""}`}
                 onClick={() => open(c.key)}
               >
-                <span>{c.icon}</span>
+                <StatusIcon name={c.icon} size={16} color={opened[c.key] ? "#2563EB" : "#475569"} />
                 <span>{c.label}</span>
                 {isGlow && <span className="clue-cue">Cek ini!</span>}
               </button>
@@ -103,11 +152,14 @@ export default function Quiz({ questions, glow = false, onAnswer, onFinish, onEx
         {CLUES.filter((c) => opened[c.key]).map((c) => (
           <div key={c.key} className="evidence-card">
             <div className="evidence-head">
-              <span>{c.icon}</span>
+              <StatusIcon name={c.icon} size={16} color="#2563EB" />
               <b>{c.label}</b>
             </div>
             <div className="evidence-raw">{q[c.key]}</div>
-            <div className="evidence-hint">💡 {q.clues[c.key]}</div>
+            <div className="evidence-hint">
+              <StatusIcon name="bulb" size={15} />
+              <span>{q.clues[c.key]}</span>
+            </div>
           </div>
         ))}
       </div>
@@ -125,10 +177,10 @@ export default function Quiz({ questions, glow = false, onAnswer, onFinish, onEx
         <div className={`factcard ${answer.ok ? "ok" : "bad"}`}>
           <div className="factcard-head">
             <div className={`factcard-badge ${answer.ok ? "ok" : "bad"}`}>
-              <StatusIcon name={answer.ok ? "check" : "close"} size={18} color="#FFFFFF" />
+              <StatusIcon name={answer.ok ? "check" : answer.timeout ? "clock" : "close"} size={18} color="#FFFFFF" />
             </div>
             <h3>
-              {answer.ok ? "Hebat! Tepat sekali" : "Kurang tepat"} — Ini {q.label === "hoax" ? "HOAKS" : "FAKTA"}
+              {answer.ok ? "Hebat! Tepat sekali" : answer.timeout ? "Waktu habis!" : "Kurang tepat"} — Ini {q.label === "hoax" ? "HOAKS" : "FAKTA"}
             </h3>
           </div>
           <p>{q.penjelasan}</p>

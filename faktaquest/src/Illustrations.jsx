@@ -398,6 +398,144 @@ export function StatusIcon({ name, size = 22, color }) {
           <rect x="5" y="4" width="10" height="12" rx="2.5" fill="#93C5FD" stroke="#FFFFFF" strokeWidth="1.5" />
         </svg>
       );
+    case "clock":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="13" r="8" stroke={color || "currentColor"} strokeWidth="2.2" />
+          <path d="M12 9V13L14.8 14.8" stroke={color || "currentColor"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M9.5 3H14.5" stroke={color || "currentColor"} strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      );
+    case "alert":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10.4 4.2C11.1 3 12.9 3 13.6 4.2L20.8 17C21.5 18.2 20.6 19.8 19.2 19.8H4.8C3.4 19.8 2.5 18.2 3.2 17L10.4 4.2Z" fill={color || "#F59E0B"} />
+          <path d="M12 9.2V13.4" stroke="#FFFFFF" strokeWidth="2.3" strokeLinecap="round" />
+          <circle cx="12" cy="16.4" r="1.25" fill="#FFFFFF" />
+        </svg>
+      );
+    case "check-circle":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" fill={color || "#58CC02"} />
+          <path d="M8 12.3L10.8 15L16.2 9.3" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6" fill="#E0F2FE" stroke={color || "#2563EB"} strokeWidth="2.3" />
+          <path d="M15.2 15.2L20 20" stroke={color || "#2563EB"} strokeWidth="2.6" strokeLinecap="round" />
+        </svg>
+      );
+    case "bulb":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3.5C8.7 3.5 6 6.2 6 9.5C6 11.7 7.2 13.6 9 14.6V16.5C9 17.3 9.7 18 10.5 18H13.5C14.3 18 15 17.3 15 16.5V14.6C16.8 13.6 18 11.7 18 9.5C18 6.2 15.3 3.5 12 3.5Z" fill="#FFC800" />
+          <rect x="9.5" y="19" width="5" height="2" rx="1" fill="#D97706" />
+        </svg>
+      );
+    case "news":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="#EFF6FF" stroke={color || "#2563EB"} strokeWidth="2" />
+          <rect x="6.5" y="7.5" width="6" height="4.5" rx="1" fill={color || "#2563EB"} />
+          <path d="M14.5 8.5H17.5M14.5 11.5H17.5M6.5 15H17.5" stroke={color || "#2563EB"} strokeWidth="1.9" strokeLinecap="round" />
+        </svg>
+      );
+    case "link":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9.8 14.2L14.2 9.8M10.5 6.8L12.2 5.1C14 3.3 17 3.3 18.8 5.1C20.6 6.9 20.6 9.9 18.8 11.7L17.1 13.4M6.9 10.6L5.2 12.3C3.4 14.1 3.4 17.1 5.2 18.9C7 20.7 10 20.7 11.8 18.9L13.5 17.2" stroke={color || "#2563EB"} strokeWidth="2.3" strokeLinecap="round" />
+        </svg>
+      );
+    case "calendar":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="#EFF6FF" stroke={color || "#2563EB"} strokeWidth="2" />
+          <path d="M4 10H20" stroke={color || "#2563EB"} strokeWidth="2" />
+          <path d="M8.5 3.5V6.5M15.5 3.5V6.5" stroke={color || "#2563EB"} strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="9" cy="14" r="1.4" fill={color || "#2563EB"} />
+          <circle cx="15" cy="14" r="1.4" fill={color || "#2563EB"} />
+        </svg>
+      );
+    case "image":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="#E0F2FE" stroke={color || "#1CB0F6"} strokeWidth="2" />
+          <circle cx="8.5" cy="9.5" r="1.8" fill="#FFC800" />
+          <path d="M5.5 17L10 12.5L13.5 16L16 13.5L19 17H5.5Z" fill={color || "#1CB0F6"} />
+        </svg>
+      );
+    case "doc":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 4.5C6 3.9 6.4 3.5 7 3.5H14.5L18.5 7.5V19.5C18.5 20.1 18.1 20.5 17.5 20.5H7C6.4 20.5 6 20.1 6 19.5V4.5Z" fill="#EFF6FF" stroke={color || "#2563EB"} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M9 11.5H15M9 15H13.5" stroke={color || "#2563EB"} strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "phone":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="7" y="3" width="10" height="18" rx="2.5" fill={color || "#2563EB"} />
+          <rect x="8.8" y="5.5" width="6.4" height="11" rx="1" fill="#DBEAFE" />
+          <circle cx="12" cy="18.6" r="1" fill="#FFFFFF" />
+        </svg>
+      );
+    case "wallet":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.5" y="6" width="17" height="12.5" rx="3" fill={color || "#2563EB"} />
+          <rect x="6" y="9" width="5" height="3.5" rx="1" fill="#FFC800" />
+          <path d="M3.5 14.5H20.5" stroke="#93C5FD" strokeWidth="1.6" />
+        </svg>
+      );
+    case "course":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 6C4.5 4.9 5.4 4 6.5 4H12V19.5H6.5C5.4 19.5 4.5 20 4.5 20.5V6Z" fill={color || "#2563EB"} />
+          <path d="M19.5 6C19.5 4.9 18.6 4 17.5 4H12V19.5H17.5C18.6 19.5 19.5 20 19.5 20.5V6Z" fill="#1CB0F6" />
+          <path d="M14.5 4V10.5L16 9.3L17.5 10.5V4H14.5Z" fill="#FFC800" />
+        </svg>
+      );
+    case "medal":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7.5 3.5H11L12.5 8H9L7.5 3.5ZM16.5 3.5H13L11.5 8H15L16.5 3.5Z" fill="#2563EB" />
+          <circle cx="12" cy="14" r="6.5" fill={color || "#FFC800"} />
+          <path d="M12 10.5L13 12.6L15.3 12.9L13.6 14.5L14 16.8L12 15.7L10 16.8L10.4 14.5L8.7 12.9L11 12.6L12 10.5Z" fill="#FFFFFF" />
+        </svg>
+      );
+    case "target":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke={color || "#16A34A"} strokeWidth="2.2" />
+          <circle cx="12" cy="12" r="4.8" stroke={color || "#16A34A"} strokeWidth="2.2" />
+          <circle cx="12" cy="12" r="2" fill={color || "#16A34A"} />
+        </svg>
+      );
+    case "building":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3.5L20 8H4L12 3.5Z" fill={color || "#2563EB"} />
+          <path d="M6.5 10V17.5M10.2 10V17.5M13.8 10V17.5M17.5 10V17.5" stroke={color || "#2563EB"} strokeWidth="2.2" strokeLinecap="round" />
+          <rect x="4" y="17.5" width="16" height="2.8" rx="1.4" fill={color || "#2563EB"} />
+        </svg>
+      );
+    case "chart-up":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 16.5L9.5 11L13.5 14.5L20 7.5" stroke={color || "#16A34A"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M15.5 7.5H20V12" stroke={color || "#16A34A"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "chart-down":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7.5L9.5 13L13.5 9.5L20 16.5" stroke={color || "#DC2626"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M15.5 16.5H20V12" stroke={color || "#DC2626"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
     default:
       return null;
   }
