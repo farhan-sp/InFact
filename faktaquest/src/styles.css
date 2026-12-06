@@ -1353,6 +1353,29 @@ button.status-pill {
   font-size: 16px;
 }
 
+.roast-text {
+  background: #FFE4E6;
+  border-left: 4px solid var(--red);
+  color: #9F1239;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin: 6px 0 8px;
+}
+
+.roast-text.praise {
+  background: #DCFCE7;
+  border-left-color: var(--green);
+  color: #166534;
+}
+
+.roast-text.warn {
+  background: var(--gold-soft);
+  border-left-color: var(--orange);
+  color: #92400E;
+}
+
 /* ---------- Toasts ---------- */
 .toasts {
   position: fixed;

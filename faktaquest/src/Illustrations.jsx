@@ -24,6 +24,16 @@ export function Mascot({ mood = "detective", size = 120, className = "" }) {
         </>
       )}
 
+      {/* Anger mark for angry mood */}
+      {mood === "angry" && (
+        <g stroke="#EF4444" strokeWidth="2.8" strokeLinecap="round">
+          <path d="M104 20C108 24 108 26 104 30" />
+          <path d="M116 20C112 24 112 26 116 30" />
+          <path d="M105 32C109 28 111 28 115 32" />
+          <path d="M105 18C109 22 111 22 115 18" />
+        </g>
+      )}
+
       {/* Left Wing */}
       {mood === "celebrate" ? (
         <path
@@ -91,7 +101,17 @@ export function Mascot({ mood = "detective", size = 120, className = "" }) {
       <circle cx="54" cy="60" r="14" fill="#FFFFFF" />
       <circle cx="86" cy="60" r="14" fill="#FFFFFF" />
 
-      {mood === "oops" ? (
+      {mood === "angry" ? (
+        <>
+          <circle cx="55" cy="61" r="6" fill="#1E293B" />
+          <circle cx="85" cy="61" r="6" fill="#1E293B" />
+          <circle cx="56.5" cy="59" r="2" fill="#FFFFFF" />
+          <circle cx="86.5" cy="59" r="2" fill="#FFFFFF" />
+          {/* Slanted angry brows */}
+          <path d="M40 48L65 56" stroke="#1E293B" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M100 48L75 56" stroke="#1E293B" strokeWidth="4.2" strokeLinecap="round" />
+        </>
+      ) : mood === "oops" ? (
         <>
           <circle cx="54" cy="60" r="4.5" fill="#1E293B" />
           <circle cx="86" cy="60" r="4.5" fill="#1E293B" />

@@ -123,12 +123,12 @@ function FirstRun({ duelInvite, onQuickDuel }) {
     return (
       <div className="center">
         <div className="scorecard">
-          <Mascot mood={rate >= 67 ? "celebrate" : "oops"} size={120} />
+          <Mascot mood={rate >= 67 ? "celebrate" : "angry"} size={120} />
           <h2>Skor kamu {pre.ok}/{pre.n}</h2>
           <p className="muted">
             {rate >= 67
               ? "Lumayan! Tapi hoaks makin canggih. Yuk asah lagi skill detektifmu."
-              : "Hampir kena prank! Tenang, kita latihan langkah demi langkah."}
+              : "Gampang sekali kamu dikibuli! Baru 3 soal pemanasan saja sudah keok begini, kamu sasaran paling empuk penipu di internet!"}
           </p>
         </div>
         <ShareButtons text={`Saya skor ${pre.ok}/${pre.n} di tes hoaks FaktaQuest. Berani coba? #FaktaQuest`} />
@@ -232,7 +232,7 @@ function Result({ results, extra, onDone, onRetry, passed = true, title = "Hasil
   return (
     <div className="center">
       <div className="scorecard">
-        <Mascot mood={good ? "celebrate" : "thinking"} size={124} />
+        <Mascot mood={good ? "celebrate" : "angry"} size={124} />
         <h2>{title}</h2>
         <div className="result-score">{ok}/{results.length} Benar</div>
         <div className="result-extra">{extra}</div>
@@ -1033,11 +1033,18 @@ export default function App() {
         }
       } else if (!p.relaxed) {
         rep -= 5;
-        notes.push(info.timeout ? "-5 reputasi (waktu habis)" : "-5 reputasi");
+        if (info.guess) {
+          rep -= 3;
+          notes.push("Memalukan! Salah total & asal tebak (-8 reputasi)");
+        } else if (info.timeout) {
+          notes.push("Lelet sekali! Waktu habis tanpa jawaban (-5 reputasi)");
+        } else {
+          notes.push("Payah! Tertipu soal ini (-5 reputasi)");
+        }
       }
-      if (info.guess && !p.relaxed) {
+      if (ok && info.guess && !p.relaxed) {
         rep -= 3;
-        notes.push("-3 tebak asal");
+        notes.push("Cuma modal hoki! Asal tebak tanpa cek bukti (-3 reputasi)");
       }
       if (notes.length) setTimeout(() => toast(notes.join(", "), "alert"), 0);
       return {
@@ -1065,8 +1072,8 @@ export default function App() {
       if (!passed) {
         extra = (
           <p className="muted inline-icon-text">
-            <StatusIcon name="target" size={16} color="#D97706" />
-            <span>Butuh minimal <b>{minOk}/{results.length} benar</b> untuk lulus tahap ini. Periksa bukti &amp; coba lagi!</span>
+            <StatusIcon name="target" size={16} color="#DC2626" />
+            <span>Gagal total! Skor hancur begini jangan harap bisa lanjut. Butuh minimal <b>{minOk}/{results.length} benar</b> — buka mata, baca bukti, dan ulangi!</span>
           </p>
         );
         retryCfg = { type: "lesson", lessonId: play.lessonId, questionIds: play.questionIds, title: play.title };
@@ -1112,7 +1119,7 @@ export default function App() {
           <span>Hadiah box: +{r} koin!</span>
         </p>
       ) : (
-        <p className="muted">Box kosong kali ini, coba lagi nanti!</p>
+        <p className="muted">30 koin hangus sia-sia gara-gara tebakan ngawurmu! Sudah bayar mahal, masih saja gagal!</p>
       );
     }
     if (t === "versus") {
@@ -1133,7 +1140,11 @@ export default function App() {
             {draw && <StatusIcon name="swords" size={16} color="#2563EB" />}
             <span>
               Kamu {ok} vs {oppName} {bot}.{" "}
-              {win ? "Menang! +30 koin" : draw ? "Seri (+10 koin)" : "Kalah, coba lagi!"}
+              {win
+                ? "Menang! +30 koin"
+                : draw
+                  ? "Seri (+10 koin)"
+                  : `Dipermalukan oleh ${oppName}! Jangan sok menantang duel kalau cek fakta dasar saja masih hancur!`}
             </span>
           </p>
           <ShareButtons text={duelText} duelUrl={duelUrl} />
